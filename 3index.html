@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Toán Lớp 3 - Giải Toán Bằng Hai Bước Tính</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       1. STRICT SINGLE-SCREEN LOCK & WHITE A4 NOTEBOOK PAPER (Ô LY)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #ffffff;
+      /* Crisp white A4 notebook paper with subtle light-gray grid lines (ô ly) */
+      background-image:
+        linear-gradient(to right, rgba(176, 192, 210, 0.34) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(176, 192, 210, 0.34) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 168, 190, 0.48) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 168, 190, 0.48) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 96px 96px, 96px 96px;
+      font-family: "Times New Roman", Times, serif;
+      color: #111827;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* Main 16:9 single-viewport container (strictly zero scrolling on 1366x768 & 1920x1080) */
+    .app-shell {
+      width: 100vw;
+      height: 100vh;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 10px 22px 12px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       2. TOP HEADER BAR & ADAPTIVE LEVEL BADGE
+       ===================================================================== */
+    .top-header {
+      flex-shrink: 0;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .app-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border: 2px solid #2563eb;
+      background: #eff6ff;
+      color: #1e40af;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .level-badge.level-2 {
+      border-color: #b45309;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .streak-pill {
+      display: inline-block;
+      background: #1e40af;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .level-badge.level-2 .streak-pill {
+      background: #b45309;
+    }
+
+    .action-btn {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-new {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #64748b;
+    }
+
+    .btn-new:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-check {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #166534;
+    }
+
+    .btn-check:hover {
+      background: #166534;
+    }
+
+    /* =====================================================================
+       3. LEFT-ALIGNED WORD PROBLEM BANNER & INFINITE-CLONE UNIT TOKEN
+       ===================================================================== */
+    .problem-banner {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #1e3a8a;
+      border-left: 8px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Strictly 24px bold textbook serif aligned cleanly from left margin */
+    .problem-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.36;
+      color: #111827;
+      text-align: left;
+      width: 100%;
+    }
+
+    .problem-label {
+      color: #1e3a8a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-right: 6px;
+    }
+
+    .unit-token {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px dashed #d97706;
+      border-radius: 6px;
+      padding: 0 10px;
+      margin: 0 2px;
+      cursor: grab;
+      touch-action: none;
+      line-height: 1.24;
+      transition: background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .unit-token:hover {
+      background: #fde68a;
+    }
+
+    .unit-token.tap-selected {
+      background: #fde047;
+      border-style: solid;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.35);
+    }
+
+    /* Floating clone visible while dragging */
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 24px;
+      font-weight: 700;
+      background: #fef08a;
+      color: #78350f;
+      border: 2px solid #b45309;
+      border-radius: 6px;
+      padding: 2px 14px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       4. COMPACT 5-ROW SOLUTION WORKSPACE ("BÀI GIẢI")
+       ===================================================================== */
+    .solution-box {
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      padding: 8px 24px 10px 36px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    /* Subtle notebook red margin line */
+    .solution-box::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(239, 68, 68, 0.28);
+      pointer-events: none;
+    }
+
+    .solution-header-row {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 36px;
+      margin-bottom: 2px;
+    }
+
+    .solution-title {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: #111827;
+      text-align: center;
+    }
+
+    .status-banner {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      max-width: 56%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-banner.show {
+      display: inline-flex;
+    }
+
+    .status-banner.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+    }
+
+    .status-banner.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+    }
+
+    .status-banner.info {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+    }
+
+    .solution-rows {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .sol-row {
+      display: flex;
+      align-items: center;
+      position: relative;
+      min-height: 48px;
+    }
+
+    /* --- ROW 1 & ROW 3: Lời giải (Input Row + Dedicated Pedagogical Feedback Line) --- */
+    .statement-row {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 3px;
+      padding-left: 12px;
+      min-height: 62px;
+    }
+
+    .statement-main-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .statement-input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 12px;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .statement-input-wrap.active-focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .statement-input-wrap.listening {
+      border-color: #dc2626;
+      background: #fff5f5;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+    }
+
+    .statement-input-wrap.valid {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .statement-input-wrap.needs-fix {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .statement-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.28;
+      cursor: pointer;
+    }
+
+    .statement-input:not([readonly]) {
+      cursor: text;
+    }
+
+    .statement-input::placeholder {
+      color: #94a3b8;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .statement-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mic-btn {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 2px solid #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mic-btn.visible {
+      display: inline-flex;
+    }
+
+    .mic-btn:hover {
+      background: #dbeafe;
+    }
+
+    /* Pulsing red manual-stop button during extended listening */
+    .mic-btn.recording {
+      display: inline-flex;
+      background: #dc2626;
+      border-color: #991b1b;
+      color: #ffffff;
+      animation: pulseRec 1.1s infinite;
+    }
+
+    .mic-btn.recording:hover {
+      background: #b91c1c;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
+
+    .edit-btn {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .edit-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .edit-btn.editing {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .stmt-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: #16a34a;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+      animation: popBadge 0.22s ease-out;
+    }
+
+    .stmt-badge.show {
+      display: inline-flex;
+    }
+
+    @keyframes popBadge {
+      0% { transform: scale(0.85); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Pedagogical feedback line directly under each Lời giải box */
+    .stmt-feedback-line {
+      min-height: 20px;
+      padding: 0 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.15s ease;
+    }
+
+    .stmt-feedback-line.ok {
+      color: #15803d;
+    }
+
+    .stmt-feedback-line.hint {
+      color: #b45309;
+    }
+
+    /* --- ROW 2 & ROW 4: Phép tính (26px–28px crisp textbook numbers & symbols) --- */
+    .equation-row {
+      padding-left: 72px;
+      gap: 12px;
+    }
+
+    .slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      background: #ffffff;
+      border: 2px solid #64748b;
+      border-radius: 6px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: #111827;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .slot-number {
+      min-width: 106px;
+      padding: 0 12px;
+    }
+
+    .slot-operator {
+      width: 56px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .slot-result {
+      min-width: 114px;
+      padding: 0 12px;
+    }
+
+    .slot:hover {
+      border-color: #2563eb;
+      background: #f8fafc;
+    }
+
+    .slot.active-slot {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .slot-placeholder {
+      color: #94a3b8;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .equals-sign {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      padding: 0 4px;
+    }
+
+    /* Auto-resizing Unit Parentheses & Drop Slots */
+    .unit-paren-wrap {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 10px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .unit-drop-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 118px;
+      height: 44px;
+      padding: 0 12px;
+      margin: 0 4px;
+      background: #fffbeb;
+      border: 2px dashed #d97706;
+      border-radius: 6px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #92400e;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .unit-drop-slot.filled {
+      width: auto;
+      min-width: 0;
+      background: #fef9c3;
+      border-style: solid;
+      border-color: #ca8a04;
+      color: #1e3a8a;
+    }
+
+    .unit-drop-slot.drop-hover {
+      background: #fde047;
+      border-color: #b45309;
+      border-style: solid;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.3);
+    }
+
+    .unit-drop-slot.tap-ready {
+      animation: pulseDrop 1.2s infinite;
+    }
+
+    @keyframes pulseDrop {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+    }
+
+    .unit-dots {
+      color: #b45309;
+      opacity: 0.7;
+      letter-spacing: 3px;
+    }
+
+    /* --- ROW 5: Đáp số --- */
+    .answer-row {
+      padding-left: 140px;
+      gap: 12px;
+    }
+
+    .answer-label {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    /* --- Verification Feedback States (Math & Unit Slots) --- */
+    .slot-error,
+    .unit-drop-slot.slot-error {
+      background-color: #fde8e8 !important;
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      color: #991b1b !important;
+      animation: shakeErr 0.32s ease;
+    }
+
+    .slot-correct,
+    .unit-drop-slot.slot-correct {
+      background-color: #ecfdf5 !important;
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      color: #14532d !important;
+    }
+
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* =====================================================================
+       5. FLOATING VIRTUAL KEYPAD
+       ===================================================================== */
+    .virtual-keypad {
+      position: fixed;
+      z-index: 500;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #1e3a8a;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      font-family: Arial, Helvetica, sans-serif;
+      width: 286px;
+    }
+
+    .virtual-keypad.open {
+      display: flex;
+    }
+
+    .keypad-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    .keypad-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .keypad-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .keypad-close:hover {
+      background: #e2e8f0;
+    }
+
+    .keypad-body {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 8px;
+    }
+
+    .keypad-digits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .keypad-ops {
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .key-btn {
+      height: 46px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.1s, transform 0.08s;
+    }
+
+    .key-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+      background: #cbd5e1;
+    }
+
+    .key-btn.key-op {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      font-size: 24px;
+    }
+
+    .key-btn.key-op:hover {
+      background: #dbeafe;
+    }
+
+    .key-btn.key-fn {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+      font-size: 18px;
+    }
+
+    .key-btn.key-fn:hover {
+      background: #ffe4e6;
+    }
+
+    /* =====================================================================
+       6. LEVEL UP NOTIFICATION TOAST
+       ===================================================================== */
+    .levelup-toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 900;
+      background: #fffbeb;
+      border: 3px solid #d97706;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #92400e;
+      box-shadow: 0 10px 25px rgba(180, 83, 9, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .levelup-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       7. MOBILE RESPONSIVE LAYOUT (<= 768px: ALLOW SMOOTH VERTICAL SCROLL)
+       ===================================================================== */
+    @media (max-width: 768px) {
+      html, body {
+        height: auto !important;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Outer wrapper and solution workspace unlock height for mobile screens */
+      .app-shell, .solution-box, main {
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        overflow: visible !important;
+      }
+
+      .app-shell {
+        padding: 10px 12px 24px 12px;
+        gap: 10px;
+      }
+
+      .top-header {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .app-title {
+        font-size: 17px;
+        white-space: normal;
+        line-height: 1.3;
+      }
+
+      .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .level-badge {
+        font-size: 14px;
+        padding: 5px 10px;
+      }
+
+      .action-btn {
+        font-size: 15px;
+        padding: 7px 12px;
+        flex: 1 1 auto;
+      }
+
+      .problem-banner {
+        padding: 12px 14px;
+      }
+
+      .problem-text {
+        font-size: 21px;
+        line-height: 1.45;
+      }
+
+      .solution-box {
+        padding: 12px 12px 18px 22px;
+      }
+
+      .solution-box::before {
+        left: 10px;
+      }
+
+      .solution-header-row {
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .status-banner {
+        position: static;
+        transform: none;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .solution-rows {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+
+      .statement-row {
+        padding-left: 0;
+        gap: 6px;
+      }
+
+      .statement-main-line {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .statement-input-wrap {
+        flex: 1 1 100%;
+        padding: 6px 10px;
+      }
+
+      .statement-input {
+        font-size: 20px;
+      }
+
+      .statement-actions {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .stmt-feedback-line {
+        white-space: normal;
+        font-size: 13.5px;
+      }
+
+      .equation-row {
+        padding-left: 2px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .slot {
+        height: 44px;
+        font-size: 22px;
+      }
+
+      .slot-number,
+      .slot-result {
+        min-width: 74px;
+        padding: 0 8px;
+      }
+
+      .slot-operator {
+        width: 46px;
+        font-size: 22px;
+      }
+
+      .equals-sign {
+        font-size: 24px;
+      }
+
+      .unit-paren-wrap {
+        margin-left: 4px;
+        font-size: 22px;
+      }
+
+      .unit-drop-slot {
+        min-width: 96px;
+        height: 40px;
+        font-size: 20px;
+        padding: 0 10px;
+      }
+
+      .answer-row {
+        padding-left: 2px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .answer-label {
+        font-size: 22px;
+      }
+
+      .virtual-keypad {
+        max-width: calc(100vw - 16px);
+      }
+
+      .levelup-toast {
+        max-width: 92vw;
+        white-space: normal;
+        text-align: center;
+        font-size: 16px;
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER: Title, Level Badge, New Problem, Check Answer -->
+    <header class="top-header">
+      <div class="app-title">TOÁN LỚP 3: GIẢI TOÁN BẰNG HAI BƯỚC TÍNH</div>
+      <div class="header-actions">
+        <div id="levelBadge" class="level-badge" aria-live="polite">
+          <span id="levelText">Mức độ 1: Khởi động</span>
+          <span id="streakPill" class="streak-pill">Đúng: 0/5</span>
+        </div>
+        <button id="btnNewProblem" class="action-btn btn-new" type="button" title="Tạo bài toán mới">
+          ↻ Đề mới
+        </button>
+        <button id="btnCheck" class="action-btn btn-check" type="button" title="Kiểm tra toàn bộ bài giải">
+          ✓ Kiểm tra
+        </button>
+      </div>
+    </header>
+
+    <!-- CLEAN LEFT-ALIGNED WORD PROBLEM BANNER WITH INFINITE-CLONING UNIT TOKEN -->
+    <section class="problem-banner" aria-label="Đề bài toán">
+      <div id="problemDisplay" class="problem-text"></div>
+    </section>
+
+    <!-- COMPACT 5-ROW SOLUTION WORKSPACE ("BÀI GIẢI") -->
+    <main class="solution-box" aria-label="Khu vực làm bài giải">
+      <div class="solution-header-row">
+        <div class="solution-title">Bài giải</div>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="solution-rows">
+        <!-- ROW 1: Lời giải 1 -->
+        <div class="sol-row statement-row">
+          <div class="statement-main-line">
+            <div class="statement-input-wrap" id="stmtWrap1">
+              <input
+                id="stmtInput1"
+                class="statement-input"
+                type="text"
+                readonly
+                placeholder="Nhấn vào đây để mở nút Ghi âm lời giải bước 1..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="statement-actions">
+              <button id="micBtn1" class="mic-btn" type="button" title="Ghi âm lời giải bước 1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span>Ghi âm</span>
+              </button>
+              <button id="editBtn1" class="edit-btn" type="button" title="Nhập hoặc sửa chữ lời giải 1">✎ Sửa chữ</button>
+              <span id="stmtBadge1" class="stmt-badge" aria-live="polite">✓ Chuẩn ý!</span>
+            </div>
+          </div>
+          <div id="stmtFeedback1" class="stmt-feedback-line" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- ROW 2: Phép tính 1 -->
+        <div class="sol-row equation-row">
+          <div class="slot slot-number" id="s1_n1" data-slot="s1_n1" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <div class="slot slot-operator" id="s1_op" data-slot="s1_op" data-type="operator" data-next="s1_n2" tabindex="0"><span class="slot-placeholder">○</span></div>
+          <div class="slot slot-number" id="s1_n2" data-slot="s1_n2" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <span class="equals-sign">=</span>
+          <div class="slot slot-result" id="s1_res" data-slot="s1_res" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <div class="unit-paren-wrap">
+            <span>(</span>
+            <div class="unit-drop-slot" id="s1_unit" data-unit-slot="s1_unit" title="Kéo thả đơn vị vào đây"><span class="unit-dots">....</span></div>
+            <span>)</span>
+          </div>
+        </div>
+
+        <!-- ROW 3: Lời giải 2 -->
+        <div class="sol-row statement-row">
+          <div class="statement-main-line">
+            <div class="statement-input-wrap" id="stmtWrap2">
+              <input
+                id="stmtInput2"
+                class="statement-input"
+                type="text"
+                readonly
+                placeholder="Nhấn vào đây để mở nút Ghi âm lời giải bước 2..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="statement-actions">
+              <button id="micBtn2" class="mic-btn" type="button" title="Ghi âm lời giải bước 2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span>Ghi âm</span>
+              </button>
+              <button id="editBtn2" class="edit-btn" type="button" title="Nhập hoặc sửa chữ lời giải 2">✎ Sửa chữ</button>
+              <span id="stmtBadge2" class="stmt-badge" aria-live="polite">✓ Chuẩn ý!</span>
+            </div>
+          </div>
+          <div id="stmtFeedback2" class="stmt-feedback-line" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- ROW 4: Phép tính 2 -->
+        <div class="sol-row equation-row">
+          <div class="slot slot-number" id="s2_n1" data-slot="s2_n1" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <div class="slot slot-operator" id="s2_op" data-slot="s2_op" data-type="operator" data-next="s2_n2" tabindex="0"><span class="slot-placeholder">○</span></div>
+          <div class="slot slot-number" id="s2_n2" data-slot="s2_n2" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <span class="equals-sign">=</span>
+          <div class="slot slot-result" id="s2_res" data-slot="s2_res" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <div class="unit-paren-wrap">
+            <span>(</span>
+            <div class="unit-drop-slot" id="s2_unit" data-unit-slot="s2_unit" title="Kéo thả đơn vị vào đây"><span class="unit-dots">....</span></div>
+            <span>)</span>
+          </div>
+        </div>
+
+        <!-- ROW 5: Đáp số -->
+        <div class="sol-row answer-row">
+          <span class="answer-label">Đáp số:</span>
+          <div class="slot slot-result" id="ans_res" data-slot="ans_res" data-type="number" tabindex="0"><span class="slot-placeholder">?</span></div>
+          <div class="unit-drop-slot" id="ans_unit" data-unit-slot="ans_unit" title="Kéo thả đơn vị vào đây"><span class="unit-dots">....</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- FLOATING VIRTUAL KEYPAD (Digits 0-9, Clear, Backspace, and +, -, x, :) -->
+  <div id="virtualKeypad" class="virtual-keypad" role="dialog" aria-label="Bàn phím toán học">
+    <div class="keypad-header">
+      <span id="keypadTitle" class="keypad-title">Bàn phím số và phép tính</span>
+      <button id="keypadClose" class="keypad-close" type="button" aria-label="Đóng bàn phím">✕</button>
+    </div>
+    <div class="keypad-body">
+      <div class="keypad-digits">
+        <button class="key-btn" data-key="7" type="button">7</button>
+        <button class="key-btn" data-key="8" type="button">8</button>
+        <button class="key-btn" data-key="9" type="button">9</button>
+        <button class="key-btn" data-key="4" type="button">4</button>
+        <button class="key-btn" data-key="5" type="button">5</button>
+        <button class="key-btn" data-key="6" type="button">6</button>
+        <button class="key-btn" data-key="1" type="button">1</button>
+        <button class="key-btn" data-key="2" type="button">2</button>
+        <button class="key-btn" data-key="3" type="button">3</button>
+        <button class="key-btn key-fn" data-key="CLEAR" type="button" title="Xóa hết">C</button>
+        <button class="key-btn" data-key="0" type="button">0</button>
+        <button class="key-btn key-fn" data-key="BACK" type="button" title="Xóa lùi">⌫</button>
+      </div>
+      <div class="keypad-ops">
+        <button class="key-btn key-op" data-op="+" type="button">+</button>
+        <button class="key-btn key-op" data-op="-" type="button">-</button>
+        <button class="key-btn key-op" data-op="x" type="button">x</button>
+        <button class="key-btn key-op" data-op=":" type="button">:</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL-UP CELEBRATION BANNER -->
+  <div id="levelUpToast" class="levelup-toast" role="status" aria-live="polite">
+    ★ Chúc mừng! Em đã mở khóa Mức độ 2: Thử thách! ★
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. APPLICATION STATE
+         =================================================================== */
+      const LEVEL_UP_THRESHOLD = 5; // Number of 100% correct Level 1 problems required to unlock Level 2
+      let correctStreak = 0;       // Increments when entire problem is 100% correct
+      let currentLevel = 1;        // 1: Khởi động (<=100), 2: Thử thách (<=1,000)
+      let currentProblem = null;   // Active generated word problem object
+      let problemSolved = false;   // Prevents double-counting streak on same problem
+      let lastTemplateId = null;   // Avoids repeating the same template consecutively
+
+      let activeSlotEl = null;     // Currently focused math slot
+      let tapUnitSelected = false; // Tap-to-place unit mode for large interactive TVs
+
+      // Extended Speech Recognition state (tailored for slow / stuttering students)
+      let recognition = null;
+      let activeMicRow = null;
+      let manualStopRequested = false;
+      let silenceTimer = null;
+      let accumulatedFinalText = "";
+      let latestLiveText = "";
+      const SILENCE_TIMEOUT_MS = 15000; // 15 seconds of total silence auto-stop
+
+      // User inputs for math slots
+      const slotValues = {
+        s1_n1: "", s1_op: "", s1_n2: "", s1_res: "",
+        s2_n1: "", s2_op: "", s2_n2: "", s2_res: "",
+        ans_res: ""
+      };
+
+      // User inputs for the 3 unit drop slots
+      const unitSlotValues = {
+        s1_unit: "",
+        s2_unit: "",
+        ans_unit: ""
+      };
+
+      const slotOrder = [
+        "s1_n1", "s1_op", "s1_n2", "s1_res",
+        "s2_n1", "s2_op", "s2_n2", "s2_res",
+        "ans_res"
+      ];
+
+      /* ===================================================================
+         2. DOM REFERENCES
+         =================================================================== */
+      const elLevelBadge = document.getElementById("levelBadge");
+      const elLevelText = document.getElementById("levelText");
+      const elStreakPill = document.getElementById("streakPill");
+      const elBtnNew = document.getElementById("btnNewProblem");
+      const elBtnCheck = document.getElementById("btnCheck");
+      const elProblemDisplay = document.getElementById("problemDisplay");
+      const elStatusBanner = document.getElementById("statusBanner");
+      const elKeypad = document.getElementById("virtualKeypad");
+      const elKeypadTitle = document.getElementById("keypadTitle");
+      const elKeypadClose = document.getElementById("keypadClose");
+      const elLevelUpToast = document.getElementById("levelUpToast");
+
+      const allMathSlots = Array.from(document.querySelectorAll(".slot"));
+      const allUnitSlots = Array.from(document.querySelectorAll(".unit-drop-slot"));
+
+      /* ===================================================================
+         3. UTILITIES & SYNTHESIZED AUDIO (WEB AUDIO API)
+         =================================================================== */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      /**
+       * Normalizes Vietnamese text into space-padded tokens (NFC lowercase)
+       * so word-boundary matching works accurately with Vietnamese diacritics.
+       */
+      function normalizePadded(text) {
+        const cleaned = String(text || "")
+          .toLowerCase()
+          .normalize("NFC")
+          .replace(/[.,:;!?()"'“”‘’_]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        return cleaned ? ` ${cleaned} ` : " ";
+      }
+
+      /** Checks whether a Vietnamese phrase appears as a whole word/phrase */
+      function containsPhrase(paddedText, phrase) {
+        const normPhrase = String(phrase || "")
+          .toLowerCase()
+          .normalize("NFC")
+          .replace(/[.,:;!?()"'“”‘’_]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!normPhrase) return false;
+        return paddedText.includes(` ${normPhrase} `);
+      }
+
+      let audioCtx = null;
+      function getAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) audioCtx = new AudioCtx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /** Plays a bright cheerful "Ting!" chime on 100% success */
+      function playTingSound() {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const partials = [
+            { freq: 1046.5, amp: 0.24, type: "sine", dur: 0.65 },
+            { freq: 1567.98, amp: 0.11, type: "triangle", dur: 0.55 },
+            { freq: 2093.0, amp: 0.08, type: "sine", dur: 0.48 }
+          ];
+          partials.forEach(p => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = p.type;
+            osc.frequency.setValueAtTime(p.freq, now);
+            gain.gain.setValueAtTime(p.amp, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + p.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + p.dur + 0.03);
+          });
+        } catch (err) {}
+      }
+
+      /** Plays an ascending cheerful fanfare when unlocking Level 2 */
+      function playLevelUpSound() {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const t = now + i * 0.11;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.2, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.48);
+          });
+        } catch (err) {}
+      }
+
+      /** Subtle pop sound when dropping a unit token */
+      function playSoftPop() {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(790, now + 0.07);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } catch (err) {}
+      }
+
+      function showStatus(msg, type) {
+        elStatusBanner.textContent = msg;
+        elStatusBanner.className = "status-banner show " + type;
+      }
+
+      function clearStatus() {
+        elStatusBanner.className = "status-banner";
+        elStatusBanner.textContent = "";
+      }
+
+      /* ===================================================================
+         4. ADAPTIVE DIFFICULTY ENGINE (LEVEL 1 <= 100, LEVEL 2 <= 1,000)
+         =================================================================== */
+
+      /**
+       * Level 1 (within 100):
+       * Step 1 keywords: "nhiều hơn", "ít hơn", "gấp lên ... lần", "mua thêm"
+       * Step 2 keywords: "cả hai", "tất cả"
+       */
+      function buildLevel1Problem() {
+        const templates = [
+          // 1. nhiều hơn + cả hai / tất cả
+          function L1_nhieu_hon() {
+            const ctx = pick([
+              { p1: "Lan", p2: "Minh", both: "cả hai bạn", unit: "cái kẹo", objKws: ["kẹo", "cái kẹo"], s1SubKws: ["minh"], s1SubLabel: "Minh", s2ScopeLabel: "cả hai bạn" },
+              { p1: "An", p2: "Bình", both: "cả hai bạn", unit: "viên bi", objKws: ["bi", "viên bi"], s1SubKws: ["bình"], s1SubLabel: "Bình", s2ScopeLabel: "cả hai bạn" },
+              { p1: "Mai", p2: "Hoa", both: "cả hai bạn", unit: "bông hoa", objKws: ["hoa", "bông hoa"], s1SubKws: ["hoa"], s1SubLabel: "Hoa", s2ScopeLabel: "cả hai bạn" }
+            ]);
+            const a = randInt(12, 36);
+            const b = randInt(5, 22);
+            const s1 = a + b;
+            const s2 = a + s1; // max 94 <= 100
+            return {
+              id: "L1_nhieu_hon",
+              beforeUnit: `${ctx.p1} có ${a} ${ctx.unit}. ${ctx.p2} có nhiều hơn ${ctx.p1} ${b} ${ctx.unit}. Hỏi ${ctx.both} có tất cả bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ["cả hai", "tất cả"],
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính tổng số ${ctx.unit} của ${ctx.s2ScopeLabel} nhé!`,
+              step1: { a: a, op: "+", b: b, res: s1 },
+              step2: { a: a, op: "+", b: s1, res: s2 },
+              finalAns: s2
+            };
+          },
+
+          // 2. ít hơn + cả hai / tất cả
+          function L1_it_hon() {
+            const ctx = pick([
+              { c1: "Thùng thứ nhất", c1l: "thùng thứ nhất", c2: "Thùng thứ hai", both: "cả hai thùng", verb: "đựng", unit: "lít dầu", objKws: ["dầu", "lít dầu"], s1SubKws: ["thùng thứ hai", "thùng thứ 2", "thùng hai", "thùng 2"], s1SubLabel: "thùng thứ hai", s2ScopeLabel: "cả hai thùng" },
+              { c1: "Ngăn trên", c1l: "ngăn trên", c2: "Ngăn dưới", both: "cả hai ngăn", verb: "có", unit: "quyển sách", objKws: ["sách", "quyển sách"], s1SubKws: ["ngăn dưới"], s1SubLabel: "ngăn dưới", s2ScopeLabel: "cả hai ngăn" },
+              { c1: "Giỏ thứ nhất", c1l: "giỏ thứ nhất", c2: "Giỏ thứ hai", both: "cả hai giỏ", verb: "có", unit: "quả cam", objKws: ["cam", "quả cam"], s1SubKws: ["giỏ thứ hai", "giỏ thứ 2", "giỏ hai", "giỏ 2"], s1SubLabel: "giỏ thứ hai", s2ScopeLabel: "cả hai giỏ" }
+            ]);
+            const a = randInt(26, 52);
+            const b = randInt(6, 18);
+            const s1 = a - b;
+            const s2 = a + s1; // max 98 <= 100
+            return {
+              id: "L1_it_hon",
+              beforeUnit: `${ctx.c1} ${ctx.verb} ${a} ${ctx.unit}. ${ctx.c2} ${ctx.verb} ít hơn ${ctx.c1l} ${b} ${ctx.unit}. Hỏi ${ctx.both} ${ctx.verb} tất cả bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ["cả hai", "tất cả"],
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính tổng số ${ctx.unit} của ${ctx.s2ScopeLabel} nhé!`,
+              step1: { a: a, op: "-", b: b, res: s1 },
+              step2: { a: a, op: "+", b: s1, res: s2 },
+              finalAns: s2
+            };
+          },
+
+          // 3. gấp lên ... lần + cả hai / tất cả
+          function L1_gap_len() {
+            const ctx = pick([
+              { c1: "Tổ Một", c2: "Tổ Hai", both: "cả hai tổ", verb: "trồng được", unit: "cây hoa", objKws: ["cây", "hoa", "cây hoa"], s1SubKws: ["tổ hai", "tổ 2"], s1SubLabel: "Tổ Hai", s2ScopeLabel: "cả hai tổ" },
+              { c1: "Nam", c2: "Hùng", both: "cả hai bạn", verb: "có", unit: "quyển vở", objKws: ["vở", "quyển vở"], s1SubKws: ["hùng"], s1SubLabel: "Hùng", s2ScopeLabel: "cả hai bạn" },
+              { c1: "Đội Một", c2: "Đội Hai", both: "cả hai đội", verb: "làm được", unit: "lá cờ", objKws: ["cờ", "lá cờ"], s1SubKws: ["đội hai", "đội 2"], s1SubLabel: "Đội Hai", s2ScopeLabel: "cả hai đội" }
+            ]);
+            const k = randInt(2, 4);
+            const maxA = Math.floor(96 / (k + 1));
+            const a = randInt(8, maxA);
+            const s1 = a * k;
+            const s2 = a + s1; // <= 96 <= 100
+            return {
+              id: "L1_gap_len",
+              beforeUnit: `${ctx.c1} ${ctx.verb} ${a} ${ctx.unit}. ${ctx.c2} ${ctx.verb} số ${ctx.unit} gấp lên ${k} lần so với ${ctx.c1}. Hỏi ${ctx.both} ${ctx.verb} tất cả bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ["cả hai", "tất cả"],
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính tổng số ${ctx.unit} của ${ctx.s2ScopeLabel} nhé!`,
+              step1: { a: a, op: "x", b: k, res: s1 },
+              step2: { a: a, op: "+", b: s1, res: s2 },
+              finalAns: s2
+            };
+          },
+
+          // 4. mua thêm + cả hai / tất cả
+          function L1_mua_them() {
+            const ctx = pick([
+              { p1: "An", p2: "Bình", both: "cả hai bạn", unit: "cái kẹo", objKws: ["kẹo", "cái kẹo"], s1SubKws: ["bình", "mua thêm", "sau khi mua"], s1SubLabel: "Bình (hoặc số cái kẹo mua thêm)", s2ScopeLabel: "cả hai bạn" },
+              { p1: "Hà", p2: "Chi", both: "cả hai bạn", unit: "quyển vở", objKws: ["vở", "quyển vở"], s1SubKws: ["chi", "mua thêm", "sau khi mua"], s1SubLabel: "Chi (hoặc số quyển vở mua thêm)", s2ScopeLabel: "cả hai bạn" },
+              { p1: "Tổ Một", p2: "Tổ Hai", both: "cả hai tổ", unit: "hộp sữa", objKws: ["sữa", "hộp sữa"], s1SubKws: ["tổ hai", "tổ 2", "mua thêm", "sau khi mua"], s1SubLabel: "Tổ Hai (hoặc số hộp sữa mua thêm)", s2ScopeLabel: "cả hai tổ" }
+            ]);
+            const a = randInt(14, 30);
+            const b = randInt(10, 22);
+            const c = randInt(8, 22);
+            const s1 = b + c;
+            const s2 = a + s1; // max 74 <= 100
+            return {
+              id: "L1_mua_them",
+              beforeUnit: `${ctx.p1} có ${a} ${ctx.unit}. ${ctx.p2} lúc đầu có ${b} ${ctx.unit}, sau đó mua thêm ${c} ${ctx.unit}. Hỏi ${ctx.both} có tất cả bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ["cả hai", "tất cả"],
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.p2} sau khi mua thêm trước nhé!`,
+              step2Hint: `Bước 2 em cần tính tổng số ${ctx.unit} của ${ctx.s2ScopeLabel} nhé!`,
+              step1: { a: b, op: "+", b: c, res: s1 },
+              step2: { a: a, op: "+", b: s1, res: s2 },
+              finalAns: s2
+            };
+          }
+        ];
+
+        const pool = templates.filter(fn => fn.name !== lastTemplateId);
+        const chosen = pick(pool.length ? pool : templates);
+        const prob = chosen();
+        lastTemplateId = prob.id;
+        return prob;
+      }
+
+      /**
+       * Level 2 (within 1,000):
+       * Step 1 keywords: "giảm đi ... lần", "bằng một phần mấy", "bán đi"
+       * Step 2 keywords: "còn lại", "nhiều hơn ... bao nhiêu", "ít hơn ... bao nhiêu"
+       */
+      function buildLevel2Problem() {
+        const templates = [
+          // 1. giảm đi ... lần + còn lại
+          function L2_giam_di_con_lai() {
+            const ctx = pick([
+              { place: "Một cửa hàng", placel: "cửa hàng", action: "đã bán", unit: "quyển vở", objKws: ["vở", "quyển vở"], s1SubKws: ["đã bán", "bán đi", "bán được", "bán", "cửa hàng bán"], s1SubLabel: "số quyển vở đã bán", s2ScopeLabel: "còn lại" },
+              { place: "Một kho hàng", placel: "kho hàng", action: "đã chuyển đi", unit: "bao gạo", objKws: ["gạo", "bao gạo"], s1SubKws: ["đã chuyển đi", "chuyển đi", "đã chuyển", "chuyển", "kho hàng chuyển"], s1SubLabel: "số bao gạo đã chuyển đi", s2ScopeLabel: "còn lại" },
+              { place: "Một nông trại", placel: "nông trại", action: "đã bán", unit: "quả bưởi", objKws: ["bưởi", "quả bưởi"], s1SubKws: ["đã bán", "bán đi", "bán được", "bán", "nông trại bán"], s1SubLabel: "số quả bưởi đã bán", s2ScopeLabel: "còn lại" }
+            ]);
+            const k = pick([2, 3, 4, 5]);
+            const q = randInt(32, Math.min(180, Math.floor(960 / k)));
+            const a = q * k;
+            const rem = a - q;
+            return {
+              id: "L2_giam_di_con_lai",
+              beforeUnit: `${ctx.place} có ${a} ${ctx.unit}. Số ${ctx.unit} ${ctx.action} giảm đi ${k} lần so với số ${ctx.unit} ban đầu. Hỏi ${ctx.placel} còn lại bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ["còn lại"],
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em cần tìm ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính số ${ctx.unit} ${ctx.placel} còn lại nhé!`,
+              step1: { a: a, op: ":", b: k, res: q },
+              step2: { a: a, op: "-", b: q, res: rem },
+              finalAns: rem
+            };
+          },
+
+          // 2. bằng một phần mấy + còn lại
+          function L2_mot_phan_con_lai() {
+            const ctx = pick([
+              { place: "Một thư viện", placel: "thư viện", action: "đã cho mượn", unit: "quyển sách", objKws: ["sách", "quyển sách"], s1SubKws: ["đã cho mượn", "cho mượn", "đã mượn", "mượn"], s1SubLabel: "số quyển sách đã cho mượn", s2ScopeLabel: "còn lại" },
+              { place: "Một cửa hàng", placel: "cửa hàng", action: "đã bán đi", unit: "mét vải", objKws: ["vải", "mét vải"], s1SubKws: ["đã bán đi", "đã bán", "bán đi", "bán được", "bán", "cửa hàng bán"], s1SubLabel: "số mét vải đã bán", s2ScopeLabel: "còn lại" },
+              { place: "Một nhà kho", placel: "nhà kho", action: "đã xuất đi", unit: "thùng sữa", objKws: ["sữa", "thùng sữa"], s1SubKws: ["đã xuất đi", "xuất đi", "đã xuất", "xuất"], s1SubLabel: "số thùng sữa đã xuất đi", s2ScopeLabel: "còn lại" }
+            ]);
+            const kObj = pick([
+              { val: 3, word: "ba" },
+              { val: 4, word: "tư" },
+              { val: 5, word: "năm" },
+              { val: 6, word: "sáu" }
+            ]);
+            const q = randInt(35, Math.floor(960 / kObj.val));
+            const a = q * kObj.val;
+            const rem = a - q;
+            return {
+              id: "L2_mot_phan_con_lai",
+              beforeUnit: `${ctx.place} có ${a} ${ctx.unit}. Người ta ${ctx.action} số ${ctx.unit} bằng một phần ${kObj.word} số ${ctx.unit} ban đầu. Hỏi ${ctx.placel} còn lại bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ["còn lại"],
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em cần tìm ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính số ${ctx.unit} ${ctx.placel} còn lại nhé!`,
+              step1: { a: a, op: ":", b: kObj.val, res: q },
+              step2: { a: a, op: "-", b: q, res: rem },
+              finalAns: rem
+            };
+          },
+
+          // 3. giảm đi ... lần + nhiều hơn ... bao nhiêu
+          function L2_giam_di_nhieu_hon() {
+            const ctx = pick([
+              { c1: "Bể thứ nhất", c1l: "bể thứ nhất", c2: "Bể thứ hai", c2l: "bể thứ hai", verb: "chứa", unit: "lít nước", objKws: ["nước", "lít nước"], s1SubKws: ["bể thứ hai", "bể thứ 2", "bể hai", "bể 2"], s1SubLabel: "bể thứ hai", s2ScopeKws: ["nhiều hơn", "hơn bể thứ hai", "chênh lệch"], s2ScopeLabel: "nhiều hơn" },
+              { c1: "Vườn thứ nhất", c1l: "vườn thứ nhất", c2: "Vườn thứ hai", c2l: "vườn thứ hai", verb: "có", unit: "cây cam", objKws: ["cây", "cam", "cây cam"], s1SubKws: ["vườn thứ hai", "vườn thứ 2", "vườn hai", "vườn 2"], s1SubLabel: "vườn thứ hai", s2ScopeKws: ["nhiều hơn", "hơn vườn thứ hai", "chênh lệch"], s2ScopeLabel: "nhiều hơn" },
+              { c1: "Xe thứ nhất", c1l: "xe thứ nhất", c2: "Xe thứ hai", c2l: "xe thứ hai", verb: "chở được", unit: "ki-lô-gam gạo", objKws: ["gạo", "ki-lô-gam", "ki-lô-gam gạo", "kg"], s1SubKws: ["xe thứ hai", "xe thứ 2", "xe hai", "xe 2"], s1SubLabel: "xe thứ hai", s2ScopeKws: ["nhiều hơn", "hơn xe thứ hai", "chênh lệch"], s2ScopeLabel: "nhiều hơn" }
+            ]);
+            const k = pick([2, 3, 4, 5]);
+            const q = randInt(40, Math.min(185, Math.floor(960 / k)));
+            const a = q * k;
+            const diff = a - q;
+            return {
+              id: "L2_giam_di_nhieu_hon",
+              beforeUnit: `${ctx.c1} ${ctx.verb} ${a} ${ctx.unit}. ${ctx.c2} ${ctx.verb} số ${ctx.unit} giảm đi ${k} lần so với ${ctx.c1l}. Hỏi ${ctx.c1l} ${ctx.verb} nhiều hơn ${ctx.c2l} bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ctx.s2ScopeKws,
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: ["nhiều hơn"]
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính ${ctx.c1l} ${ctx.verb} nhiều hơn ${ctx.c2l} bao nhiêu ${ctx.unit} nhé!`,
+              step1: { a: a, op: ":", b: k, res: q },
+              step2: { a: a, op: "-", b: q, res: diff },
+              finalAns: diff
+            };
+          },
+
+          // 4. bằng một phần mấy + ít hơn ... bao nhiêu
+          function L2_mot_phan_it_hon() {
+            const ctx = pick([
+              { c1: "Thửa ruộng thứ nhất", c1l: "thửa ruộng thứ nhất", c2: "Thửa ruộng thứ hai", c2l: "thửa ruộng thứ hai", verb: "thu hoạch được", unit: "bao thóc", objKws: ["thóc", "bao thóc"], s1SubKws: ["thửa ruộng thứ hai", "thửa ruộng thứ 2", "ruộng thứ hai", "ruộng thứ 2", "thửa thứ hai"], s1SubLabel: "thửa ruộng thứ hai", s2ScopeKws: ["ít hơn", "kém", "chênh lệch"], s2ScopeLabel: "ít hơn" },
+              { c1: "Xưởng thứ nhất", c1l: "xưởng thứ nhất", c2: "Xưởng thứ hai", c2l: "xưởng thứ hai", verb: "làm được", unit: "sản phẩm", objKws: ["sản phẩm"], s1SubKws: ["xưởng thứ hai", "xưởng thứ 2", "xưởng hai", "xưởng 2"], s1SubLabel: "xưởng thứ hai", s2ScopeKws: ["ít hơn", "kém", "chênh lệch"], s2ScopeLabel: "ít hơn" },
+              { c1: "Đội thứ nhất", c1l: "đội thứ nhất", c2: "Đội thứ hai", c2l: "đội thứ hai", verb: "trồng được", unit: "cây xanh", objKws: ["cây", "cây xanh"], s1SubKws: ["đội thứ hai", "đội thứ 2", "đội hai", "đội 2"], s1SubLabel: "đội thứ hai", s2ScopeKws: ["ít hơn", "kém", "chênh lệch"], s2ScopeLabel: "ít hơn" }
+            ]);
+            const kObj = pick([
+              { val: 3, word: "ba" },
+              { val: 4, word: "tư" },
+              { val: 5, word: "năm" }
+            ]);
+            const q = randInt(40, Math.floor(950 / kObj.val));
+            const a = q * kObj.val;
+            const diff = a - q;
+            return {
+              id: "L2_mot_phan_it_hon",
+              beforeUnit: `${ctx.c1} ${ctx.verb} ${a} ${ctx.unit}. ${ctx.c2} ${ctx.verb} số ${ctx.unit} bằng một phần ${kObj.word} ${ctx.c1l}. Hỏi ${ctx.c2l} ${ctx.verb} ít hơn ${ctx.c1l} bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả", "còn lại"],
+                step2ScopeKeywords: ctx.s2ScopeKws,
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: ["ít hơn"]
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính ${ctx.c2l} ${ctx.verb} ít hơn ${ctx.c1l} bao nhiêu ${ctx.unit} nhé!`,
+              step1: { a: a, op: ":", b: kObj.val, res: q },
+              step2: { a: a, op: "-", b: q, res: diff },
+              finalAns: diff
+            };
+          },
+
+          // 5. bán đi + còn lại (2 valid arithmetic paths supported)
+          function L2_ban_di_con_lai() {
+            const ctx = pick([
+              { place: "Cửa hàng", placel: "cửa hàng", unit: "quả trứng", objKws: ["trứng", "quả trứng"], s1SubKws: ["hai buổi", "buổi sáng và buổi chiều", "buổi sáng", "đã bán", "bán đi", "bán được", "bán"], s1SubLabel: "số quả trứng đã bán (hoặc còn lại sau buổi sáng)" },
+              { place: "Siêu thị", placel: "siêu thị", unit: "gói bánh", objKws: ["bánh", "gói bánh"], s1SubKws: ["hai buổi", "buổi sáng và buổi chiều", "buổi sáng", "đã bán", "bán đi", "bán được", "bán"], s1SubLabel: "số gói bánh đã bán (hoặc còn lại sau buổi sáng)" },
+              { place: "Đại lý", placel: "đại lý", unit: "chai nước", objKws: ["nước", "chai nước", "chai"], s1SubKws: ["hai buổi", "buổi sáng và buổi chiều", "buổi sáng", "đã bán", "bán đi", "bán được", "bán"], s1SubLabel: "số chai nước đã bán (hoặc còn lại sau buổi sáng)" }
+            ]);
+            const b = randInt(115, 250);
+            const c = randInt(95, 220);
+            const sold = b + c;
+            const a = sold + randInt(120, Math.min(450, 980 - sold));
+            const remAfterMorning = a - b;
+            const rem = a - sold;
+            return {
+              id: "L2_ban_di_con_lai",
+              beforeUnit: `${ctx.place} có ${a} ${ctx.unit}. Buổi sáng ${ctx.placel} bán đi ${b} ${ctx.unit}, buổi chiều bán đi thêm ${c} ${ctx.unit}. Hỏi ${ctx.placel} còn lại bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả"],
+                step2ScopeKeywords: ["còn lại"],
+                step2ScopeLabel: "còn lại",
+                step2AllowedComparison: []
+              },
+              step1Hint: `Bước 1 em tính tổng số ${ctx.unit} đã bán trong hai buổi (hoặc số ${ctx.unit} sau buổi sáng) trước nhé!`,
+              step2Hint: `Bước 2 em tính số ${ctx.unit} ${ctx.placel} còn lại nhé!`,
+              solutions: [
+                {
+                  step1: { a: b, op: "+", b: c, res: sold },
+                  step2: { a: a, op: "-", b: sold, res: rem },
+                  finalAns: rem
+                },
+                {
+                  step1: { a: a, op: "-", b: b, res: remAfterMorning },
+                  step2: { a: remAfterMorning, op: "-", b: c, res: rem },
+                  finalAns: rem
+                }
+              ],
+              step1: { a: b, op: "+", b: c, res: sold },
+              step2: { a: a, op: "-", b: sold, res: rem },
+              finalAns: rem
+            };
+          },
+
+          // 6. bán đi + ít hơn ... bao nhiêu
+          function L2_ban_di_it_hon() {
+            const ctx = pick([
+              { c1: "Kho thứ nhất", c1l: "kho thứ nhất", c2: "Kho thứ hai", c2l: "kho thứ hai", unit: "thùng sữa", objKws: ["sữa", "thùng sữa"], s1SubKws: ["kho thứ nhất", "kho thứ 1", "kho một", "kho 1", "sau khi bán"], s1SubLabel: "kho thứ nhất sau khi bán", s2ScopeKws: ["ít hơn", "kém", "chênh lệch"], s2ScopeLabel: "ít hơn" },
+              { c1: "Quầy thứ nhất", c1l: "quầy thứ nhất", c2: "Quầy thứ hai", c2l: "quầy thứ hai", unit: "cái mũ", objKws: ["mũ", "cái mũ"], s1SubKws: ["quầy thứ nhất", "quầy thứ 1", "quầy một", "quầy 1", "sau khi bán"], s1SubLabel: "quầy thứ nhất sau khi bán", s2ScopeKws: ["ít hơn", "kém", "chênh lệch"], s2ScopeLabel: "ít hơn" },
+              { c1: "Trang trại thứ nhất", c1l: "trang trại thứ nhất", c2: "Trang trại thứ hai", c2l: "trang trại thứ hai", unit: "con gà", objKws: ["gà", "con gà"], s1SubKws: ["trang trại thứ nhất", "trang trại thứ 1", "trại thứ nhất", "trại thứ 1", "sau khi bán"], s1SubLabel: "trang trại thứ nhất sau khi bán", s2ScopeKws: ["ít hơn", "kém", "chênh lệch"], s2ScopeLabel: "ít hơn" }
+            ]);
+            const a = randInt(320, 620);
+            const b = randInt(115, Math.floor(a * 0.46));
+            const rem = a - b;
+            const c = rem + randInt(65, Math.min(250, 975 - rem));
+            const diff = c - rem;
+            return {
+              id: "L2_ban_di_it_hon",
+              beforeUnit: `${ctx.c1} có ${a} ${ctx.unit}, sau đó đã bán đi ${b} ${ctx.unit}. Biết ${ctx.c2l} có ${c} ${ctx.unit}. Hỏi số ${ctx.unit} còn lại của ${ctx.c1l} ít hơn ${ctx.c2l} bao nhiêu `,
+              unit: ctx.unit,
+              afterUnit: "?",
+              semantic: {
+                objectKeywords: ctx.objKws,
+                step1SubjectKeywords: ctx.s1SubKws,
+                step1SubjectLabel: ctx.s1SubLabel,
+                step1ForbiddenWords: ["cả hai", "tất cả"],
+                step2ScopeKeywords: ctx.s2ScopeKws,
+                step2ScopeLabel: ctx.s2ScopeLabel,
+                step2AllowedComparison: ["ít hơn"]
+              },
+              step1Hint: `Bước 1 em cần tìm số ${ctx.unit} của ${ctx.s1SubLabel} trước nhé!`,
+              step2Hint: `Bước 2 em cần tính số ${ctx.unit} của ${ctx.c1l} ít hơn ${ctx.c2l} bao nhiêu nhé!`,
+              step1: { a: a, op: "-", b: b, res: rem },
+              step2: { a: c, op: "-", b: rem, res: diff },
+              finalAns: diff
+            };
+          }
+        ];
+
+        const pool = templates.filter(fn => fn.name !== lastTemplateId);
+        const chosen = pick(pool.length ? pool : templates);
+        const prob = chosen();
+        lastTemplateId = prob.id;
+        return prob;
+      }
+
+      function updateLevelBadge() {
+        if (currentLevel === 1) {
+          elLevelBadge.classList.remove("level-2");
+          elLevelText.textContent = "Mức độ 1: Khởi động";
+          elStreakPill.textContent = `Đúng: ${correctStreak}/${LEVEL_UP_THRESHOLD}`;
+        } else {
+          elLevelBadge.classList.add("level-2");
+          elLevelText.textContent = "Mức độ 2: Thử thách";
+          elStreakPill.textContent = `★ Đúng: ${correctStreak}`;
+        }
+      }
+
+      function renderProblem() {
+        stopRecognition(true);
+        closeKeypad();
+        clearTapUnitSelection();
+        clearStatus();
+
+        problemSolved = false;
+        currentProblem = currentLevel === 1 ? buildLevel1Problem() : buildLevel2Problem();
+
+        // Clean left-aligned "Bài toán: ..." with highlighted infinite-cloning unit token
+        elProblemDisplay.innerHTML = "";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "problem-label";
+        labelSpan.textContent = "Bài toán:";
+
+        const beforeNode = document.createTextNode(currentProblem.beforeUnit);
+
+        const unitSpan = document.createElement("span");
+        unitSpan.id = "sourceUnitToken";
+        unitSpan.className = "unit-token";
+        unitSpan.textContent = currentProblem.unit;
+        unitSpan.title = "Kéo thả (hoặc chạm) để đặt đơn vị vào bài giải";
+
+        const afterNode = document.createTextNode(currentProblem.afterUnit);
+
+        elProblemDisplay.appendChild(labelSpan);
+        elProblemDisplay.appendChild(beforeNode);
+        elProblemDisplay.appendChild(unitSpan);
+        elProblemDisplay.appendChild(afterNode);
+
+        attachUnitTokenEvents(unitSpan);
+        resetWorkspace();
+      }
+
+      function resetWorkspace() {
+        // Reset math slots
+        Object.keys(slotValues).forEach(key => {
+          slotValues[key] = "";
+          const el = document.getElementById(key);
+          el.classList.remove("active-slot", "slot-error", "slot-correct");
+          const isOp = el.dataset.type === "operator";
+          el.innerHTML = `<span class="slot-placeholder">${isOp ? "○" : "?"}</span>`;
+        });
+
+        // Reset unit drop slots
+        Object.keys(unitSlotValues).forEach(key => {
+          unitSlotValues[key] = "";
+          const el = document.getElementById(key);
+          el.classList.remove("filled", "slot-error", "slot-correct", "drop-hover", "tap-ready");
+          el.innerHTML = `<span class="unit-dots">....</span>`;
+        });
+
+        // Reset statement rows 1 & 2
+        [1, 2].forEach(idx => {
+          const input = document.getElementById("stmtInput" + idx);
+          const wrap = document.getElementById("stmtWrap" + idx);
+          const micBtn = document.getElementById("micBtn" + idx);
+          const editBtn = document.getElementById("editBtn" + idx);
+          const badge = document.getElementById("stmtBadge" + idx);
+          const fb = document.getElementById("stmtFeedback" + idx);
+
+          input.value = "";
+          input.readOnly = true;
+          wrap.classList.remove("active-focus", "listening", "valid", "needs-fix");
+          micBtn.classList.remove("visible", "recording");
+          micBtn.querySelector("span").textContent = "Ghi âm";
+          editBtn.classList.remove("editing");
+          editBtn.textContent = "✎ Sửa chữ";
+          badge.classList.remove("show");
+          fb.className = "stmt-feedback-line";
+          fb.textContent = "";
+        });
+      }
+
+      /* ===================================================================
+         5. INFINITE-CLONING DRAGGABLE UNIT TOKEN (TOUCH + MOUSE)
+         =================================================================== */
+      function clearTapUnitSelection() {
+        tapUnitSelected = false;
+        const token = document.getElementById("sourceUnitToken");
+        if (token) token.classList.remove("tap-selected");
+        allUnitSlots.forEach(s => s.classList.remove("tap-ready", "drop-hover"));
+      }
+
+      function fillUnitSlot(slotEl, unitText) {
+        const key = slotEl.dataset.unitSlot;
+        unitSlotValues[key] = unitText;
+        slotEl.textContent = unitText;
+        slotEl.classList.add("filled");
+        slotEl.classList.remove("slot-error", "slot-correct", "drop-hover", "tap-ready");
+        playSoftPop();
+      }
+
+      function attachUnitTokenEvents(tokenEl) {
+        tokenEl.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          closeKeypad();
+
+          const unitText = currentProblem.unit;
+          const startX = e.clientX;
+          const startY = e.clientY;
+          let moved = false;
+          let ghost = null;
+          let hoveredSlot = null;
+
+          function createGhost(x, y) {
+            ghost = document.createElement("div");
+            ghost.className = "drag-ghost";
+            ghost.textContent = unitText;
+            ghost.style.left = x + "px";
+            ghost.style.top = y + "px";
+            document.body.appendChild(ghost);
+          }
+
+          function findDropSlot(x, y) {
+            const els = document.elementsFromPoint(x, y);
+            for (const el of els) {
+              if (el.classList && el.classList.contains("unit-drop-slot")) {
+                return el;
+              }
+            }
+            return null;
+          }
+
+          function onPointerMove(ev) {
+            const dx = ev.clientX - startX;
+            const dy = ev.clientY - startY;
+            if (!moved && Math.hypot(dx, dy) > 6) {
+              moved = true;
+              clearTapUnitSelection();
+              createGhost(ev.clientX, ev.clientY);
+            }
+            if (moved && ghost) {
+              ghost.style.left = ev.clientX + "px";
+              ghost.style.top = ev.clientY + "px";
+
+              const targetSlot = findDropSlot(ev.clientX, ev.clientY);
+              if (hoveredSlot && hoveredSlot !== targetSlot) {
+                hoveredSlot.classList.remove("drop-hover");
+              }
+              hoveredSlot = targetSlot;
+              if (hoveredSlot) {
+                hoveredSlot.classList.add("drop-hover");
+              }
+            }
+          }
+
+          function onPointerUp(ev) {
+            window.removeEventListener("pointermove", onPointerMove);
+            window.removeEventListener("pointerup", onPointerUp);
+            window.removeEventListener("pointercancel", onPointerUp);
+
+            if (ghost) {
+              ghost.remove();
+              ghost = null;
+            }
+            if (hoveredSlot) {
+              hoveredSlot.classList.remove("drop-hover");
+            }
+
+            if (moved) {
+              const targetSlot = findDropSlot(ev.clientX, ev.clientY);
+              if (targetSlot) {
+                fillUnitSlot(targetSlot, unitText);
+              }
+            } else {
+              // Tap-to-place support for interactive classroom TVs & touchscreens
+              tapUnitSelected = !tapUnitSelected;
+              if (tapUnitSelected) {
+                tokenEl.classList.add("tap-selected");
+                allUnitSlots.forEach(s => s.classList.add("tap-ready"));
+                showStatus("Chạm vào ô ( .... ) hoặc Đáp số để thả đơn vị!", "info");
+              } else {
+                clearTapUnitSelection();
+                clearStatus();
+              }
+            }
+          }
+
+          window.addEventListener("pointermove", onPointerMove);
+          window.addEventListener("pointerup", onPointerUp);
+          window.addEventListener("pointercancel", onPointerUp);
+        });
+      }
+
+      allUnitSlots.forEach(slotEl => {
+        slotEl.addEventListener("click", function () {
+          closeKeypad();
+          if (tapUnitSelected && currentProblem) {
+            fillUnitSlot(slotEl, currentProblem.unit);
+            clearStatus();
+            const allFilled = Object.values(unitSlotValues).every(v => v !== "");
+            if (allFilled) clearTapUnitSelection();
+          } else if (unitSlotValues[slotEl.dataset.unitSlot]) {
+            // Tap a filled unit slot to clear it
+            unitSlotValues[slotEl.dataset.unitSlot] = "";
+            slotEl.classList.remove("filled", "slot-error", "slot-correct");
+            slotEl.innerHTML = `<span class="unit-dots">....</span>`;
+          }
+        });
+      });
+
+      /* ===================================================================
+         6. LAYER A: UNIVERSAL VIETNAMESE MATH SEMANTIC & PHONETIC ENGINE
+         =================================================================== */
+
+      /**
+       * Whitelist of valid Vietnamese starter words for 3rd-grade math statements.
+       * Any dynamic subject starter from the active problem is also merged at runtime.
+       */
+      const VALID_STARTER_WORDS = new Set([
+        "số", "lượng", "tổng", "cả", "hai", "ba", "tất", "mỗi", "một",
+        "buổi", "ngày", "thùng", "bao", "túi", "giỏ", "rổ", "hộp", "ngăn",
+        "lớp", "đội", "tổ", "nhà", "vườn", "cửa", "quầy", "xe", "bạn",
+        "anh", "chị", "em", "bố", "mẹ", "ông", "bà", "cô", "chú",
+        "lan", "minh", "mai", "nam", "hùng", "hoa", "an", "bình",
+        "hà", "chi", "bể", "kho", "xưởng", "thửa", "ruộng", "trang", "trại",
+        "siêu", "đại", "nông", "thư"
+      ]);
+
+      /**
+       * Strictly comparative/ratio clue phrases that make a solution statement ungrammatical.
+       * State and action descriptors are explicitly excluded from this ban list.
+       */
+      const FORBIDDEN_CLUE_PHRASES = [
+        "nhiều hơn", "ít hơn", "nặng hơn", "nhẹ hơn", "dài hơn", "ngắn hơn",
+        "cao hơn", "thấp hơn", "gấp lên", "gấp", "giảm đi", "giảm",
+        "so với", "bằng một phần", "bằng 1/"
+      ];
+
+      /**
+       * Valid Vietnamese state and action descriptors that belong in natural 3rd-grade
+       * math solution statements and are ALWAYS allowed.
+       */
+      const ALLOWED_STATE_ACTION_DESCRIPTORS = [
+        "đã bán", "bán đi", "đã dùng", "lấy ra", "mua thêm", "nhận thêm",
+        "cho bạn", "còn lại", "thùng thứ hai", "đội hai", "buổi chiều", "ngày sau"
+      ];
+
+      /**
+       * Safe whole-phrase replacer compatible with Vietnamese Unicode word boundaries.
+       */
+      function replaceWholePhrase(text, pattern, replacement) {
+        const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`(^|[\\s,.;:!?()'"“”])${escaped}(?=$|[\\s,.;:!?()'"“”])`, "gi");
+        return text.replace(re, `$1${replacement}`);
+      }
+
+      /**
+       * Universal Phonetic Auto-Correct: cleans common Vietnamese speech-to-text
+       * misrecognitions across all 3rd-grade word problem topics before checking.
+       */
+      function cleanAndAutoCorrectTranscript(rawText) {
+        let text = String(rawText || "").normalize("NFC").trim().replace(/\s+/g, " ");
+        if (!text) return "";
+
+        const unitNorm = currentProblem ? currentProblem.unit.toLowerCase().normalize("NFC") : "";
+
+        // General phonetic fixes across all topics
+        const universalFixes = [
+          ["rollid", "lít"],
+          ["rolid", "lít"],
+          ["lit", "lít"],
+          ["nick", "lít"],
+          ["lích", "lít"],
+          ["mắt vải", "mét vải"],
+          ["mết vải", "mét vải"],
+          ["ki lô gam", "ki-lô-gam"],
+          ["kí lô gam", "ki-lô-gam"],
+          ["kí lô", "ki-lô-gam"],
+          ["ki lô", "ki-lô-gam"],
+          ["chuyển vở", "quyển vở"],
+          ["quyền vở", "quyển vở"],
+          ["quyền sách", "quyển sách"],
+          ["chuyển sách", "quyển sách"],
+          ["thùng thứ 2", "thùng thứ hai"],
+          ["đội 2", "đội hai"],
+          ["tổ 2", "tổ hai"],
+          ["giỏ thứ 2", "giỏ thứ hai"],
+          ["bể thứ 2", "bể thứ hai"],
+          ["xe thứ 2", "xe thứ hai"],
+          ["vườn thứ 2", "vườn thứ hai"],
+          ["xưởng thứ 2", "xưởng thứ hai"]
+        ];
+
+        universalFixes.forEach(([wrong, right]) => {
+          text = replaceWholePhrase(text, wrong, right);
+        });
+
+        // Context-aware fixes (e.g., "kéo" -> "kẹo" only when active problem is about candy)
+        if (unitNorm.includes("kẹo")) {
+          text = replaceWholePhrase(text, "kéo", "kẹo");
+          text = replaceWholePhrase(text, "cái kéo", "cái kẹo");
+        }
+        if (unitNorm.includes("dầu")) {
+          text = replaceWholePhrase(text, "đầu", "dầu");
+          text = replaceWholePhrase(text, "giầu", "dầu");
+        }
+        if (unitNorm.includes("vở")) {
+          text = replaceWholePhrase(text, "vợ", "vở");
+        }
+        if (unitNorm.includes("cờ")) {
+          text = replaceWholePhrase(text, "cô", "cờ");
+        }
+
+        // Normalize spacing and capitalize the first letter properly
+        text = text.replace(/\s+/g, " ").trim();
+        if (text.length > 0) {
+          text = text.charAt(0).toUpperCase() + text.slice(1);
+        }
+        return text;
+      }
+
+      /**
+       * Checks whether a word contains non-Vietnamese English-only letters
+       * (f, j, w, z) or non-Latin gibberish characters.
+       */
+      function hasForeignEnglishChars(word) {
+        return /[fjwz]/i.test(word) || /[^a-zA-ZÀ-ỹ0-9\-]/.test(word);
+      }
+
+      /**
+       * Builds the allowed starter word set dynamically (global whitelist + problem subjects).
+       */
+      function getAllowedStarterSet() {
+        const allowed = new Set(VALID_STARTER_WORDS);
+        if (currentProblem && currentProblem.semantic) {
+          const dynamicSources = [
+            ...(currentProblem.semantic.step1SubjectKeywords || []),
+            ...(currentProblem.semantic.objectKeywords || []),
+            currentProblem.unit || ""
+          ];
+          dynamicSources.forEach(phrase => {
+            const firstTok = String(phrase || "")
+              .toLowerCase()
+              .normalize("NFC")
+              .trim()
+              .split(/\s+/)[0];
+            if (firstTok && !hasForeignEnglishChars(firstTok)) {
+              allowed.add(firstTok);
+            }
+          });
+        }
+        return allowed;
+      }
+
+      function setStatementFeedback(rowIdx, status, message) {
+        const wrap = document.getElementById("stmtWrap" + rowIdx);
+        const badge = document.getElementById("stmtBadge" + rowIdx);
+        const fb = document.getElementById("stmtFeedback" + rowIdx);
+
+        wrap.classList.remove("valid", "needs-fix");
+        badge.classList.remove("show");
+        fb.className = "stmt-feedback-line";
+        fb.textContent = message || "";
+
+        if (status === "ok") {
+          wrap.classList.add("valid");
+          badge.classList.add("show");
+          fb.classList.add("ok");
+        } else if (status === "hint") {
+          wrap.classList.add("needs-fix");
+          fb.classList.add("hint");
+        }
+      }
+
+      /**
+       * Validates Lời giải 1 or Lời giải 2 using the Universal 4-Pillar Engine:
+       *  - Auto-corrects phonetic transcript errors
+       *  - Pillar 1: Valid Vietnamese Starter Word & Gibberish Filter
+       *  - Ban comparative/ratio clue phrases (allowing valid state/action descriptors)
+       *  - Pillar 2: Step-Specific Subject / Scope (blocks premature Step 2 words in Step 1)
+       *  - Pillar 3: Exact Object / Unit Noun of active problem
+       *  - Pillar 4: Proper Closing ("là" or "là:")
+       */
+      function validateStatement(rowIdx, showEmptyPrompt) {
+        const input = document.getElementById("stmtInput" + rowIdx);
+        const rawOriginal = (input.value || "").trim();
+
+        if (!rawOriginal) {
+          if (showEmptyPrompt) {
+            setStatementFeedback(
+              rowIdx,
+              "hint",
+              `Gợi ý: Em hãy bấm Ghi âm hoặc 'Sửa chữ' để viết lời giải bước ${rowIdx} nhé!`
+            );
+          } else {
+            setStatementFeedback(rowIdx, "clear", "");
+          }
+          return false;
+        }
+
+        // Apply universal phonetic auto-correction and update input cleanly
+        const cleaned = cleanAndAutoCorrectTranscript(rawOriginal);
+        if (cleaned !== input.value) {
+          input.value = cleaned;
+        }
+
+        const sem = currentProblem.semantic;
+        const padded = normalizePadded(cleaned);
+        const tokens = cleaned
+          .replace(/[.,:;!?()"'“”‘’]/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+
+        // --- PILLAR 1: VALID VIETNAMESE STARTER & GIBBERISH FILTER ---
+        const firstWordRaw = tokens[0] || "";
+        const firstWordNorm = firstWordRaw.toLowerCase().normalize("NFC");
+        const allowedStarters = getAllowedStarterSet();
+
+        if (!firstWordNorm || hasForeignEnglishChars(firstWordNorm) || !allowedStarters.has(firstWordNorm)) {
+          setStatementFeedback(
+            rowIdx,
+            "hint",
+            `⚠ Máy nghe chưa rõ từ đầu câu ('${firstWordRaw}'). Em hãy bấm Ghi âm nói rõ ràng hoặc bấm 'Sửa chữ' nhé!`
+          );
+          return false;
+        }
+
+        // Reject stray English/foreign gibberish tokens anywhere inside the statement
+        const badToken = tokens.find(tok => hasForeignEnglishChars(tok) && tok.toLowerCase() !== "kg");
+        if (badToken) {
+          setStatementFeedback(
+            rowIdx,
+            "hint",
+            `⚠ Máy nghe chưa rõ từ ('${badToken}'). Em hãy bấm Ghi âm nói rõ ràng hoặc bấm 'Sửa chữ' nhé!`
+          );
+          return false;
+        }
+
+        // --- UNIVERSAL COMPARATIVE/RATIO CLUE BAN (ALLOWS STATE/ACTION DESCRIPTORS) ---
+        const allowedForThisRow =
+          rowIdx === 2 && sem.step2AllowedComparison ? sem.step2AllowedComparison : [];
+
+        const detectedForbidden = FORBIDDEN_CLUE_PHRASES.find(phrase => {
+          if (allowedForThisRow.includes(phrase)) return false;
+          // Special handling for "bằng 1/" which includes a slash
+          if (phrase === "bằng 1/") {
+            return cleaned.toLowerCase().normalize("NFC").includes("bằng 1/");
+          }
+          return containsPhrase(padded, phrase);
+        });
+
+        if (detectedForbidden) {
+          setStatementFeedback(
+            rowIdx,
+            "hint",
+            `⚠ Câu lời giải chưa đúng ngữ nghĩa! Em bỏ cụm từ ('${detectedForbidden}') đi, chỉ cần nêu ngắn gọn tên đại lượng cần tìm và kết thúc bằng chữ 'là' nhé!`
+          );
+          return false;
+        }
+
+        // --- PILLAR 3: OBJECT / UNIT NOUN ---
+        const hasObject = sem.objectKeywords.some(kw => containsPhrase(padded, kw));
+
+        // --- PILLAR 4: PROPER CLOSING ("là" or "là:") ---
+        const endsWithLa = /(^|\s)là\s*:?\s*$/i.test(cleaned.normalize("NFC"));
+
+        // --- PILLAR 2: STEP-SPECIFIC SUBJECT / SCOPE ---
+        if (rowIdx === 1) {
+          // Step 1 must NEVER use premature Step 2 summary words
+          const prematureWord = (sem.step1ForbiddenWords || []).find(fw => containsPhrase(padded, fw));
+          if (prematureWord) {
+            setStatementFeedback(
+              1,
+              "hint",
+              `Gợi ý: Bước 1 chưa tính "${prematureWord}"! Em cần nêu rõ tìm số ${currentProblem.unit} của ${sem.step1SubjectLabel} trước nhé!`
+            );
+            return false;
+          }
+
+          const hasStep1Subject = sem.step1SubjectKeywords.some(kw => containsPhrase(padded, kw));
+
+          if (hasStep1Subject && hasObject && endsWithLa) {
+            setStatementFeedback(1, "ok", "✓ Lời giải chính xác, đủ ý!");
+            return true;
+          }
+
+          const missing = [];
+          if (!hasStep1Subject) missing.push(`nêu rõ đối tượng (${sem.step1SubjectLabel})`);
+          if (!hasObject) missing.push(`nhắc đúng đơn vị ("${currentProblem.unit}")`);
+          if (!endsWithLa) missing.push("kết thúc câu bằng chữ 'là' hoặc 'là:'");
+
+          setStatementFeedback(
+            1,
+            "hint",
+            `Gợi ý: Câu lời giải bước 1 cần ${missing.join(", ")} nhé!`
+          );
+          return false;
+        } else {
+          const hasStep2Scope = sem.step2ScopeKeywords.some(kw => containsPhrase(padded, kw));
+
+          if (hasStep2Scope && hasObject && endsWithLa) {
+            setStatementFeedback(2, "ok", "✓ Lời giải chính xác, đủ ý!");
+            return true;
+          }
+
+          const missing = [];
+          if (!hasStep2Scope) missing.push(`nêu rõ ý hỏi bước 2 ("${sem.step2ScopeLabel}")`);
+          if (!hasObject) missing.push(`nhắc đúng đơn vị ("${currentProblem.unit}")`);
+          if (!endsWithLa) missing.push("kết thúc câu bằng chữ 'là' hoặc 'là:'");
+
+          setStatementFeedback(
+            2,
+            "hint",
+            `Gợi ý: Câu lời giải bước 2 cần ${missing.join(", ")} nhé!`
+          );
+          return false;
+        }
+      }
+
+      /* ===================================================================
+         7. EXTENDED MICROPHONE RECORDING (PATIENT MODE FOR SLOW/SLURRED SPEECH)
+         =================================================================== */
+      const SpeechRecAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+      function clearSilenceTimer() {
+        if (silenceTimer) {
+          clearTimeout(silenceTimer);
+          silenceTimer = null;
+        }
+      }
+
+      function resetSilenceTimer() {
+        clearSilenceTimer();
+        silenceTimer = setTimeout(() => {
+          if (activeMicRow) {
+            stopRecognition(false);
+          }
+        }, SILENCE_TIMEOUT_MS);
+      }
+
+      function stopRecognition(silentAbort) {
+        clearSilenceTimer();
+        manualStopRequested = true;
+        const finishedRow = activeMicRow;
+
+        if (recognition) {
+          try {
+            if (silentAbort) {
+              recognition.abort();
+            } else {
+              recognition.stop();
+            }
+          } catch (e) {}
+          recognition = null;
+        }
+
+        if (finishedRow) {
+          const micBtn = document.getElementById("micBtn" + finishedRow);
+          const wrap = document.getElementById("stmtWrap" + finishedRow);
+          const input = document.getElementById("stmtInput" + finishedRow);
+
+          if (micBtn) {
+            micBtn.classList.remove("recording");
+            micBtn.querySelector("span").textContent = "Ghi âm";
+          }
+          if (wrap) {
+            wrap.classList.remove("listening");
+          }
+
+          activeMicRow = null;
+
+          if (!silentAbort && input) {
+            const finalText = cleanAndAutoCorrectTranscript(latestLiveText || input.value);
+            if (finalText) {
+              input.value = finalText.endsWith(":") ? finalText : finalText + ":";
+              validateStatement(finishedRow, true);
+            } else {
+              setStatementFeedback(
+                finishedRow,
+                "hint",
+                "Máy chưa nghe rõ tiếng em, em bấm Ghi âm thử lại hoặc bấm 'Sửa chữ' nhé!"
+              );
+            }
+          }
+        }
+      }
+
+      function launchRecognitionSession(rowIdx) {
+        const input = document.getElementById("stmtInput" + rowIdx);
+
+        try {
+          recognition = new SpeechRecAPI();
+          recognition.lang = "vi-VN";
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.maxAlternatives = 1;
+
+          recognition.onresult = function (event) {
+            resetSilenceTimer();
+            let interim = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const part = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                accumulatedFinalText = (accumulatedFinalText + " " + part).trim();
+              } else {
+                interim += part;
+              }
+            }
+            const combined = (accumulatedFinalText + " " + interim).trim();
+            if (combined) {
+              latestLiveText = combined;
+              input.value = cleanAndAutoCorrectTranscript(combined);
+            }
+          };
+
+          recognition.onerror = function (ev) {
+            if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+              stopRecognition(true);
+              setStatementFeedback(
+                rowIdx,
+                "hint",
+                "Chưa cấp quyền micro. Em hãy bấm 'Sửa chữ' để nhập lời giải nhé!"
+              );
+            } else if (ev.error === "no-speech" && !manualStopRequested) {
+              // Keep listening patiently until manual stop or 15s silence timer
+            }
+          };
+
+          recognition.onend = function () {
+            // Some browsers end continuous sessions after a short pause;
+            // auto-restart seamlessly unless the user clicked Stop or 15s elapsed.
+            if (!manualStopRequested && activeMicRow === rowIdx) {
+              try {
+                launchRecognitionSession(rowIdx);
+              } catch (err) {
+                stopRecognition(false);
+              }
+            }
+          };
+
+          recognition.start();
+        } catch (err) {
+          stopRecognition(true);
+          setStatementFeedback(
+            rowIdx,
+            "hint",
+            "Không thể bật micro trên trình duyệt này. Em hãy bấm 'Sửa chữ' để nhập nhé!"
+          );
+        }
+      }
+
+      function startVoiceForRow(rowIdx) {
+        // Clicking while recording acts as manual Stop button
+        if (activeMicRow === rowIdx) {
+          stopRecognition(false);
+          return;
+        }
+        stopRecognition(true);
+        closeKeypad();
+
+        if (!SpeechRecAPI) {
+          setStatementFeedback(
+            rowIdx,
+            "hint",
+            "Trình duyệt chưa hỗ trợ ghi âm. Em hãy bấm 'Sửa chữ' để gõ lời giải nhé!"
+          );
+          enableManualEdit(rowIdx);
+          return;
+        }
+
+        const micBtn = document.getElementById("micBtn" + rowIdx);
+        const wrap = document.getElementById("stmtWrap" + rowIdx);
+
+        activeMicRow = rowIdx;
+        manualStopRequested = false;
+        accumulatedFinalText = "";
+        latestLiveText = "";
+
+        wrap.classList.remove("valid", "needs-fix");
+        wrap.classList.add("active-focus", "listening");
+        micBtn.classList.add("visible", "recording");
+        micBtn.querySelector("span").textContent = "Đang nghe... (Bấm để Xong)";
+        setStatementFeedback(rowIdx, "clear", "");
+
+        resetSilenceTimer();
+        launchRecognitionSession(rowIdx);
+      }
+
+      function enableManualEdit(rowIdx) {
+        stopRecognition(true);
+        closeKeypad();
+        const input = document.getElementById("stmtInput" + rowIdx);
+        const editBtn = document.getElementById("editBtn" + rowIdx);
+        const wrap = document.getElementById("stmtWrap" + rowIdx);
+
+        input.readOnly = false;
+        editBtn.classList.add("editing");
+        editBtn.textContent = "✓ Xong";
+        wrap.classList.add("active-focus");
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+
+      function finishManualEdit(rowIdx) {
+        const input = document.getElementById("stmtInput" + rowIdx);
+        const editBtn = document.getElementById("editBtn" + rowIdx);
+        const wrap = document.getElementById("stmtWrap" + rowIdx);
+
+        input.readOnly = true;
+        editBtn.classList.remove("editing");
+        editBtn.textContent = "✎ Sửa chữ";
+        wrap.classList.remove("active-focus");
+
+        if (input.value.trim()) {
+          input.value = cleanAndAutoCorrectTranscript(input.value);
+          validateStatement(rowIdx, true);
+        } else {
+          setStatementFeedback(rowIdx, "clear", "");
+        }
+      }
+
+      [1, 2].forEach(idx => {
+        const input = document.getElementById("stmtInput" + idx);
+        const wrap = document.getElementById("stmtWrap" + idx);
+        const micBtn = document.getElementById("micBtn" + idx);
+        const editBtn = document.getElementById("editBtn" + idx);
+
+        // Clicking text box reveals the Microphone button ("Ghi âm")
+        input.addEventListener("click", function () {
+          closeKeypad();
+          clearTapUnitSelection();
+          [1, 2].forEach(other => {
+            document.getElementById("stmtWrap" + other).classList.remove("active-focus");
+            if (other !== idx && activeMicRow !== other) {
+              document.getElementById("micBtn" + other).classList.remove("visible");
+            }
+          });
+          wrap.classList.add("active-focus");
+          micBtn.classList.add("visible");
+        });
+
+        micBtn.addEventListener("click", function () {
+          startVoiceForRow(idx);
+        });
+
+        editBtn.addEventListener("click", function () {
+          if (input.readOnly) {
+            micBtn.classList.add("visible");
+            enableManualEdit(idx);
+          } else {
+            finishManualEdit(idx);
+          }
+        });
+
+        input.addEventListener("keydown", function (e) {
+          if (!input.readOnly && e.key === "Enter") {
+            e.preventDefault();
+            finishManualEdit(idx);
+          }
+        });
+
+        input.addEventListener("blur", function () {
+          if (!input.readOnly) {
+            setTimeout(() => {
+              if (document.activeElement !== editBtn && !input.readOnly) {
+                finishManualEdit(idx);
+              }
+            }, 130);
+          }
+        });
+      });
+
+      /* ===================================================================
+         8. FLOATING VIRTUAL KEYPAD & OPERATOR AUTO-ADVANCE
+         =================================================================== */
+      function renderSlotDisplay(slotKey) {
+        const el = document.getElementById(slotKey);
+        const val = slotValues[slotKey];
+        const isOp = el.dataset.type === "operator";
+        el.classList.remove("slot-error", "slot-correct");
+        if (val === "") {
+          el.innerHTML = `<span class="slot-placeholder">${isOp ? "○" : "?"}</span>`;
+        } else {
+          el.textContent = val;
+        }
+      }
+
+      function positionKeypadNear(targetEl) {
+        elKeypad.classList.add("open");
+        const rect = targetEl.getBoundingClientRect();
+        const kpRect = elKeypad.getBoundingClientRect();
+        const pad = 12;
+
+        let left = rect.right + 14;
+        let top = rect.top - 40;
+
+        if (left + kpRect.width > window.innerWidth - pad) {
+          left = rect.left - kpRect.width - 14;
+        }
+        left = Math.max(pad, Math.min(left, window.innerWidth - kpRect.width - pad));
+
+        if (top + kpRect.height > window.innerHeight - pad) {
+          top = window.innerHeight - kpRect.height - pad;
+        }
+        if (top < pad) {
+          top = pad;
+        }
+
+        elKeypad.style.left = left + "px";
+        elKeypad.style.top = top + "px";
+      }
+
+      function focusSlot(slotEl) {
+        clearTapUnitSelection();
+        if (activeSlotEl) {
+          activeSlotEl.classList.remove("active-slot");
+        }
+        activeSlotEl = slotEl;
+        activeSlotEl.classList.add("active-slot");
+
+        const isOp = activeSlotEl.dataset.type === "operator";
+        elKeypadTitle.textContent = isOp ? "Chọn dấu phép tính" : "Nhập số (trong phạm vi 1000)";
+        positionKeypadNear(activeSlotEl);
+      }
+
+      function closeKeypad() {
+        if (activeSlotEl) {
+          activeSlotEl.classList.remove("active-slot");
+          activeSlotEl = null;
+        }
+        elKeypad.classList.remove("open");
+      }
+
+      allMathSlots.forEach(slotEl => {
+        slotEl.addEventListener("click", function (e) {
+          e.stopPropagation();
+          focusSlot(slotEl);
+        });
+      });
+
+      elKeypadClose.addEventListener("click", closeKeypad);
+
+      function handleDigitKey(key) {
+        if (!activeSlotEl) return;
+        const slotKey = activeSlotEl.dataset.slot;
+        const type = activeSlotEl.dataset.type;
+
+        if (key === "CLEAR") {
+          slotValues[slotKey] = "";
+          renderSlotDisplay(slotKey);
+          return;
+        }
+
+        if (key === "BACK") {
+          slotValues[slotKey] = slotValues[slotKey].slice(0, -1);
+          renderSlotDisplay(slotKey);
+          return;
+        }
+
+        if (type === "operator") return;
+
+        if (slotValues[slotKey].length >= 4) return;
+        if (slotValues[slotKey] === "0") {
+          slotValues[slotKey] = key;
+        } else {
+          slotValues[slotKey] += key;
+        }
+        renderSlotDisplay(slotKey);
+      }
+
+      function handleOperatorKey(op) {
+        if (!activeSlotEl) return;
+        const slotKey = activeSlotEl.dataset.slot;
+        const type = activeSlotEl.dataset.type;
+
+        if (type === "operator") {
+          slotValues[slotKey] = op;
+          renderSlotDisplay(slotKey);
+          // Auto-advance focus to the next slot (Number Slot 2)
+          const nextKey = activeSlotEl.dataset.next;
+          if (nextKey) {
+            focusSlot(document.getElementById(nextKey));
+          }
+          return;
+        }
+
+        // Ergonomic shortcut: entering an operator from Number Slot 1 fills the adjacent Operator Slot
+        if (slotKey === "s1_n1" && slotValues.s1_n1 !== "") {
+          slotValues.s1_op = op;
+          renderSlotDisplay("s1_op");
+          focusSlot(document.getElementById("s1_n2"));
+        } else if (slotKey === "s2_n1" && slotValues.s2_n1 !== "") {
+          slotValues.s2_op = op;
+          renderSlotDisplay("s2_op");
+          focusSlot(document.getElementById("s2_n2"));
+        }
+      }
+
+      elKeypad.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const btn = e.target.closest(".key-btn");
+        if (!btn) return;
+        if (btn.dataset.key) {
+          handleDigitKey(btn.dataset.key);
+        } else if (btn.dataset.op) {
+          handleOperatorKey(btn.dataset.op);
+        }
+      });
+
+      // Physical keyboard support for teachers / classroom laptops
+      document.addEventListener("keydown", function (e) {
+        if (!activeSlotEl) return;
+        if (e.target && e.target.tagName === "INPUT") return;
+
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          handleDigitKey(e.key);
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          handleDigitKey("BACK");
+        } else if (e.key === "Delete") {
+          e.preventDefault();
+          handleDigitKey("CLEAR");
+        } else if (e.key === "+" || e.key === "-") {
+          e.preventDefault();
+          handleOperatorKey(e.key);
+        } else if (e.key === "*" || e.key.toLowerCase() === "x") {
+          e.preventDefault();
+          handleOperatorKey("x");
+        } else if (e.key === "/" || e.key === ":") {
+          e.preventDefault();
+          handleOperatorKey(":");
+        } else if (e.key === "Escape") {
+          closeKeypad();
+        } else if (e.key === "Enter" || e.key === "Tab") {
+          e.preventDefault();
+          const idx = slotOrder.indexOf(activeSlotEl.dataset.slot);
+          if (idx >= 0 && idx < slotOrder.length - 1) {
+            focusSlot(document.getElementById(slotOrder[idx + 1]));
+          } else {
+            closeKeypad();
+          }
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!elKeypad.contains(e.target) && !e.target.closest(".slot")) {
+          closeKeypad();
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (activeSlotEl && elKeypad.classList.contains("open")) {
+          positionKeypadNear(activeSlotEl);
+        }
+      });
+
+      /* ===================================================================
+         9. LAYER B: STRICT EQUATION, LOGIC, UNITS & HOLISTIC VERIFICATION
+         =================================================================== */
+      function parseNum(str) {
+        return /^\d+$/.test(str) ? parseInt(str, 10) : NaN;
+      }
+
+      /**
+       * Validates one equation row:
+       * - Commutative for '+' and 'x' (a + b == b + a, a x b == b x a)
+       * - Strictly ordered for '-' and ':'
+       */
+      function evaluateEquation(n1Key, opKey, n2Key, resKey, expected) {
+        const n1 = parseNum(slotValues[n1Key]);
+        const op = slotValues[opKey];
+        const n2 = parseNum(slotValues[n2Key]);
+        const res = parseNum(slotValues[resKey]);
+
+        const opOk = op === expected.op;
+        const resOk = res === expected.res;
+
+        let n1Ok = false;
+        let n2Ok = false;
+
+        if (expected.op === "+" || expected.op === "x") {
+          if (n1 === expected.a && n2 === expected.b) {
+            n1Ok = true; n2Ok = true;
+          } else if (n1 === expected.b && n2 === expected.a) {
+            n1Ok = true; n2Ok = true;
+          } else {
+            n1Ok = (n1 === expected.a || n1 === expected.b);
+            n2Ok = (n2 === expected.a || n2 === expected.b) && !(n1Ok && n1 === n2 && expected.a !== expected.b);
+          }
+        } else {
+          n1Ok = n1 === expected.a;
+          n2Ok = n2 === expected.b;
+        }
+
+        const score = (n1Ok ? 1 : 0) + (opOk ? 1 : 0) + (n2Ok ? 1 : 0) + (resOk ? 1 : 0);
+        return {
+          allOk: n1Ok && opOk && n2Ok && resOk,
+          score: score,
+          fields: {
+            [n1Key]: n1Ok,
+            [opKey]: opOk,
+            [n2Key]: n2Ok,
+            [resKey]: resOk
+          }
+        };
+      }
+
+      function triggerLevelUpCelebration() {
+        elLevelUpToast.classList.add("show");
+        setTimeout(() => {
+          elLevelUpToast.classList.remove("show");
+        }, 3800);
+      }
+
+      function checkAnswer() {
+        stopRecognition(false);
+        closeKeypad();
+        clearTapUnitSelection();
+
+        // Layer A: Validate both Lời giải statements strictly
+        const stmt1Ok = validateStatement(1, true);
+        const stmt2Ok = validateStatement(2, true);
+
+        // Layer B: Evaluate math equations against valid solution path(s)
+        const solutionPaths = currentProblem.solutions && currentProblem.solutions.length
+          ? currentProblem.solutions
+          : [{
+              step1: currentProblem.step1,
+              step2: currentProblem.step2,
+              finalAns: currentProblem.finalAns
+            }];
+
+        let bestEval = null;
+        for (const sol of solutionPaths) {
+          const e1 = evaluateEquation("s1_n1", "s1_op", "s1_n2", "s1_res", sol.step1);
+          const e2 = evaluateEquation("s2_n1", "s2_op", "s2_n2", "s2_res", sol.step2);
+          const ansOk = parseNum(slotValues.ans_res) === sol.finalAns;
+          const totalScore = e1.score + e2.score + (ansOk ? 1 : 0);
+
+          if (!bestEval || totalScore > bestEval.totalScore) {
+            bestEval = { e1, e2, ansOk, totalScore };
+          }
+        }
+
+        // Highlight every math slot in green (correct) or soft red (needs fix)
+        const allFieldChecks = Object.assign(
+          {},
+          bestEval.e1.fields,
+          bestEval.e2.fields,
+          { ans_res: bestEval.ansOk }
+        );
+
+        Object.keys(allFieldChecks).forEach(key => {
+          const el = document.getElementById(key);
+          el.classList.remove("slot-error", "slot-correct");
+          void el.offsetWidth; // trigger shake animation reflow
+          if (allFieldChecks[key]) {
+            el.classList.add("slot-correct");
+          } else {
+            el.classList.add("slot-error");
+          }
+        });
+
+        // Validate all 3 unit drop slots (Row 2, Row 4, Row 5)
+        let allUnitsOk = true;
+        Object.keys(unitSlotValues).forEach(key => {
+          const el = document.getElementById(key);
+          el.classList.remove("slot-error", "slot-correct");
+          void el.offsetWidth;
+          if (unitSlotValues[key] === currentProblem.unit) {
+            el.classList.add("slot-correct");
+          } else {
+            el.classList.add("slot-error");
+            allUnitsOk = false;
+          }
+        });
+
+        const step1MathOk = bestEval.e1.allOk;
+        const step2MathOk = bestEval.e2.allOk;
+        const finalAnsOk = bestEval.ansOk;
+
+        // Holistic Pass/Fail: ALL 6 parts must be 100% correct
+        if (stmt1Ok && stmt2Ok && step1MathOk && step2MathOk && finalAnsOk && allUnitsOk) {
+          if (!problemSolved) {
+            problemSolved = true;
+            correctStreak++;
+
+            if (correctStreak >= LEVEL_UP_THRESHOLD && currentLevel === 1) {
+              currentLevel = 2;
+              updateLevelBadge();
+              playLevelUpSound();
+              triggerLevelUpCelebration();
+              showStatus("Xuất sắc! Em đã mở khóa Mức độ 2! Nhấn 'Đề mới' nhé!", "success");
+            } else {
+              updateLevelBadge();
+              playTingSound();
+              showStatus("Chính xác 100%! Em giỏi lắm! Nhấn 'Đề mới' để làm tiếp.", "success");
+            }
+          } else {
+            playTingSound();
+            showStatus("Bài giải chính xác hoàn toàn! Nhấn 'Đề mới' để làm tiếp.", "success");
+          }
+        } else {
+          // Provide clear, specific pedagogical hint for the first failing layer
+          if (!step1MathOk) {
+            showStatus(currentProblem.step1Hint, "error");
+          } else if (!step2MathOk) {
+            showStatus(currentProblem.step2Hint, "error");
+          } else if (!finalAnsOk) {
+            showStatus("Đáp số cần bằng kết quả của phép tính bước 2 em nhé!", "error");
+          } else if (!allUnitsOk) {
+            showStatus("Em hãy kéo thả đủ đơn vị vào cả 3 ô màu đỏ nhé!", "error");
+          } else if (!stmt1Ok || !stmt2Ok) {
+            showStatus("Phép tính đúng rồi! Em xem lại gợi ý ở câu Lời giải để hoàn chỉnh nhé!", "info");
+          }
+        }
+      }
+
+      elBtnCheck.addEventListener("click", checkAnswer);
+      elBtnNew.addEventListener("click", renderProblem);
+
+      /* ===================================================================
+         10. INITIALIZE APPLICATION
+         =================================================================== */
+      updateLevelBadge();
+      renderProblem();
+    })();
+  </script>
+</body>
+</html>
